@@ -1,6 +1,4 @@
-Sure. Here’s the explanation of the **Acquire–Release memory ordering** demonstrated in that example, without any code.
-
----
+## Acquire–Release memory ordering
 
 ### **Concept Overview**
 

@@ -1,3 +1,4 @@
+
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering::SeqCst;
 use std::thread;
@@ -7,18 +8,19 @@ static B: AtomicBool = AtomicBool::new(false);
 
 static mut S: String = String::new();
 
+#[allow(static_mut_refs)]
 fn main() {
     let a = thread::spawn(|| {
         A.store(true, SeqCst);
         if !B.load(SeqCst) {
-            unsafe { S.push('!') };
+            unsafe { S.push('a') };
         }
     });
 
     let b = thread::spawn(|| {
         B.store(true, SeqCst);
         if !A.load(SeqCst) {
-            unsafe { S.push('!') };
+            unsafe { S.push('b') };
         }
     });
 
